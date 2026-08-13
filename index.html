@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>The Last Light</title>
+<title>Good Night 🌙</title>
 
 <style>
 * {
@@ -21,23 +21,25 @@ body {
 
 body {
     overflow: hidden;
-    background: #02030a;
+    background: #03040a;
     color: white;
     font-family: Georgia, "Times New Roman", serif;
 }
 
-/* NIGHT */
+/* NIGHT SKY */
 
-.night {
+.sky {
     position: fixed;
     inset: 0;
     overflow: hidden;
+
     background:
         radial-gradient(
-            circle at 70% 30%,
-            #20264d 0%,
-            #0d1128 35%,
-            #03040b 75%
+            circle at 50% 40%,
+            #202650 0%,
+            #10152e 35%,
+            #050711 75%,
+            #020309 100%
         );
 }
 
@@ -52,254 +54,300 @@ body {
     position: absolute;
     width: 2px;
     height: 2px;
-    border-radius: 50%;
     background: white;
+    border-radius: 50%;
+
     opacity: 0.5;
-    animation: twinkle 3s ease-in-out infinite;
+
+    animation:
+        twinkle 3s ease-in-out infinite;
 }
 
 /* MOON */
 
 .moon {
     position: absolute;
-    width: 95px;
-    height: 95px;
-    border-radius: 50%;
-    right: 12%;
-    top: 10%;
 
-    background: #fff8dd;
+    width: 115px;
+    height: 115px;
+
+    right: 12%;
+    top: 9%;
+
+    border-radius: 50%;
+
+    background: #fff8df;
 
     box-shadow:
-        0 0 25px rgba(255, 248, 221, 0.6),
-        0 0 80px rgba(255, 248, 221, 0.18);
+        0 0 25px rgba(255,248,223,0.7),
+        0 0 80px rgba(255,248,223,0.2);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.5s ease,
+        box-shadow 0.5s ease;
+}
+
+.moon:hover {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 35px rgba(255,248,223,0.9),
+        0 0 110px rgba(255,248,223,0.3);
 }
 
 /* CLOUDS */
 
 .cloud {
     position: absolute;
-    width: 170px;
+
+    width: 190px;
     height: 45px;
+
     border-radius: 50px;
-    background: rgba(255,255,255,0.035);
+
+    background:
+        rgba(255,255,255,0.035);
+
     filter: blur(1px);
-    animation: cloudMove linear infinite;
+
+    animation:
+        moveCloud linear infinite;
 }
 
 .cloud::before,
 .cloud::after {
     content: "";
+
     position: absolute;
+
     border-radius: 50%;
+
     background: inherit;
 }
 
 .cloud::before {
-    width: 80px;
-    height: 80px;
+    width: 85px;
+    height: 75px;
+
     left: 30px;
-    bottom: 5px;
+    bottom: 4px;
 }
 
 .cloud::after {
-    width: 60px;
+    width: 65px;
     height: 60px;
+
     right: 30px;
-    bottom: 5px;
+    bottom: 4px;
 }
 
-.cloud-one {
-    top: 24%;
-    left: -220px;
-    animation-duration: 55s;
+.cloud.one {
+    top: 25%;
+    left: -250px;
+
+    animation-duration: 60s;
 }
 
-.cloud-two {
-    top: 42%;
+.cloud.two {
+    top: 43%;
     left: -300px;
-    animation-duration: 75s;
-    animation-delay: 10s;
-    opacity: 0.6;
+
+    animation-duration: 80s;
+    animation-delay: 12s;
+}
+
+/* GROUND */
+
+.ground {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 28%;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #10131d,
+            #05060a
+        );
+}
+
+/* LITTLE HOUSE */
+
+.house {
+    position: absolute;
+
+    left: 50%;
+    bottom: 18%;
+
+    transform: translateX(-50%);
+
+    width: min(430px, 75vw);
+    height: 245px;
+
+    background: #11131c;
+
+    border: 2px solid #222636;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.6);
+}
+
+/* ROOF */
+
+.roof {
+    position: absolute;
+
+    left: 50%;
+    top: -95px;
+
+    transform: translateX(-50%);
+
+    width: 0;
+    height: 0;
+
+    border-left: 255px solid transparent;
+    border-right: 255px solid transparent;
+    border-bottom: 105px solid #0b0d15;
 }
 
 /* WINDOW */
 
 .window {
     position: absolute;
-    left: 50%;
-    top: 43%;
-    transform: translate(-50%, -50%);
 
-    width: min(460px, 82vw);
-    height: min(500px, 62vh);
+    top: 45px;
 
-    border: 12px solid #181b29;
-    border-radius: 8px;
+    width: 72px;
+    height: 82px;
 
-    background:
-        linear-gradient(
-            to bottom,
-            rgba(15,20,50,0.2),
-            rgba(4,5,15,0.5)
-        );
+    border: 6px solid #242735;
 
-    box-shadow:
-        0 30px 80px rgba(0,0,0,0.7),
-        0 0 50px rgba(90,110,220,0.08);
+    background: #10121a;
 
-    overflow: hidden;
+    cursor: pointer;
+
+    transition:
+        0.5s ease;
 }
 
-/* WINDOW DIVIDERS */
+.window.left {
+    left: 45px;
+}
+
+.window.right {
+    right: 45px;
+}
+
+.window.lit {
+    background: #f1ca79;
+
+    box-shadow:
+        0 0 30px rgba(241,202,121,0.55);
+}
 
 .window::before {
     content: "";
+
     position: absolute;
-    left: 50%;
-    top: 0;
-    width: 5px;
+
+    width: 4px;
     height: 100%;
+
+    left: 50%;
+
     transform: translateX(-50%);
-    background: #181b29;
+
+    background: #242735;
 }
 
 .window::after {
     content: "";
+
     position: absolute;
-    left: 0;
+
+    height: 4px;
+    width: 100%;
+
     top: 50%;
-    width: 100%;
-    height: 5px;
+
     transform: translateY(-50%);
-    background: #181b29;
+
+    background: #242735;
 }
 
-/* ROOM */
+/* DOOR */
 
-.room {
+.door {
     position: absolute;
-    inset: 0;
-    z-index: 5;
-    pointer-events: none;
-}
 
-/* BED */
-
-.bed {
-    position: absolute;
-    width: 310px;
-    height: 100px;
-    bottom: 8%;
+    bottom: 0;
     left: 50%;
+
     transform: translateX(-50%);
+
+    width: 80px;
+    height: 140px;
+
+    background: #090a10;
+
+    border: 5px solid #242735;
+
+    cursor: pointer;
+
+    transition: 0.4s ease;
 }
 
-.mattress {
+.door:hover {
+    background: #151722;
+}
+
+.door::after {
+    content: "";
+
     position: absolute;
-    bottom: 20px;
-    width: 100%;
-    height: 65px;
-    border-radius: 10px 10px 5px 5px;
-    background: #272b3a;
-}
 
-.blanket {
-    position: absolute;
-    right: 0;
-    bottom: 20px;
-    width: 62%;
-    height: 55px;
-    border-radius: 10px;
-    background: #343a53;
-}
+    right: 10px;
+    top: 50%;
 
-.pillow {
-    position: absolute;
-    left: 20px;
-    bottom: 70px;
-    width: 85px;
-    height: 35px;
-    border-radius: 12px;
-    background: #b0abc0;
-}
+    width: 7px;
+    height: 7px;
 
-.leg {
-    position: absolute;
-    bottom: 0;
-    width: 12px;
-    height: 25px;
-    background: #11131b;
-}
-
-.leg.left {
-    left: 25px;
-}
-
-.leg.right {
-    right: 25px;
-}
-
-/* LAMP */
-
-.lamp {
-    position: absolute;
-    bottom: 9%;
-    left: 8%;
-    width: 70px;
-    height: 110px;
-}
-
-.lamp-shade {
-    position: absolute;
-    top: 0;
-    left: 5px;
-    width: 60px;
-    height: 45px;
-    background: #e6c77d;
-    clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
-    box-shadow:
-        0 0 25px rgba(230,199,125,0.5),
-        0 0 70px rgba(230,199,125,0.15);
-}
-
-.lamp-pole {
-    position: absolute;
-    top: 45px;
-    left: 34px;
-    width: 4px;
-    height: 50px;
-    background: #56515a;
-}
-
-.lamp-base {
-    position: absolute;
-    bottom: 0;
-    left: 17px;
-    width: 38px;
-    height: 8px;
     border-radius: 50%;
-    background: #56515a;
+
+    background: #e5bd69;
+
+    box-shadow:
+        0 0 10px #e5bd69;
 }
 
-/* TITLE */
+/* INTRO */
 
 .intro {
     position: fixed;
+
     inset: 0;
+
     z-index: 20;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
     text-align: center;
+
     padding: 25px;
 
     background:
         radial-gradient(
             circle,
-            rgba(20,25,55,0.75),
+            rgba(18,23,55,0.75),
             rgba(1,2,7,0.98)
         );
 
@@ -308,9 +356,11 @@ body {
         visibility 1.2s ease;
 }
 
-.intro.hidden {
+.intro.hide {
     opacity: 0;
+
     visibility: hidden;
+
     pointer-events: none;
 }
 
@@ -318,74 +368,97 @@ body {
     max-width: 650px;
 }
 
-.kicker {
+.small {
     font-family: Arial, sans-serif;
+
     font-size: 10px;
+
     letter-spacing: 7px;
-    color: #8f96b8;
+
+    color: #969bbd;
+
     margin-bottom: 22px;
 }
 
 h1 {
-    font-size: clamp(52px, 10vw, 95px);
+    font-size:
+        clamp(60px, 12vw, 110px);
+
     font-weight: normal;
-    line-height: 0.95;
+
+    line-height: 0.9;
 
     background:
         linear-gradient(
             135deg,
             #ffffff,
-            #d8dcff,
-            #f4dfbd
+            #dce1ff,
+            #ffe8c5
         );
 
     -webkit-background-clip: text;
+
     -webkit-text-fill-color: transparent;
 }
 
-.intro-text {
+.subtitle {
     margin-top: 25px;
-    color: #9699aa;
+
     font-family: Arial, sans-serif;
+
     font-size: 14px;
+
+    color: #999caf;
+
     line-height: 1.7;
 }
 
 .start {
     margin-top: 38px;
 
-    padding: 15px 32px;
+    padding: 16px 34px;
 
     border-radius: 100px;
-    border: 1px solid rgba(255,255,255,0.3);
 
-    background: rgba(255,255,255,0.05);
+    border:
+        1px solid
+        rgba(255,255,255,0.3);
+
+    background:
+        rgba(255,255,255,0.05);
 
     color: white;
 
+    cursor: pointer;
+
     font-family: Arial, sans-serif;
-    font-size: 10px;
 
     letter-spacing: 3px;
 
-    cursor: pointer;
+    font-size: 10px;
 
     transition: 0.3s ease;
 }
 
 .start:hover {
-    background: rgba(255,255,255,0.13);
-    transform: translateY(-2px);
+    background:
+        rgba(255,255,255,0.13);
+
+    transform:
+        translateY(-3px);
 }
 
 /* GOOD NIGHT MESSAGE */
 
-.goodnight {
+.message {
     position: fixed;
+
     inset: 0;
+
     z-index: 30;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
@@ -393,61 +466,75 @@ h1 {
 
     padding: 25px;
 
-    background: rgba(2,3,10,0.55);
-    backdrop-filter: blur(5px);
+    background:
+        rgba(2,3,10,0.55);
+
+    backdrop-filter:
+        blur(8px);
 
     opacity: 0;
+
     visibility: hidden;
 
     transition:
-        opacity 1.5s ease,
-        visibility 1.5s ease;
+        opacity 1.2s ease,
+        visibility 1.2s ease;
 }
 
-.goodnight.show {
+.message.show {
     opacity: 1;
+
     visibility: visible;
 }
 
-.goodnight-content {
-    max-width: 600px;
+.message-content {
+    max-width: 650px;
+
+    animation:
+        messageAppear 1.5s ease;
 }
 
-.goodnight h2 {
-    font-size: clamp(48px, 9vw, 82px);
+.message h2 {
+    font-size:
+        clamp(55px, 11vw, 100px);
+
     font-weight: normal;
 
     background:
         linear-gradient(
             135deg,
             #ffffff,
-            #d7dcff,
-            #ffe7c0
+            #dce2ff,
+            #ffe5bd
         );
 
     -webkit-background-clip: text;
+
     -webkit-text-fill-color: transparent;
 }
 
-.goodnight p {
-    margin-top: 22px;
+.message p {
+    margin-top: 25px;
 
-    color: #aaaaba;
+    color: #b2b5c6;
 
     font-family: Arial, sans-serif;
 
-    font-size: 14px;
-    line-height: 1.8;
+    font-size: 15px;
+
+    line-height: 1.9;
 }
 
-.close-button {
+.close {
     margin-top: 35px;
 
     padding: 12px 25px;
 
     border-radius: 100px;
 
-    border: 1px solid rgba(255,255,255,0.2);
+    border:
+        1px solid
+        rgba(255,255,255,0.2);
 
     background: transparent;
 
@@ -460,7 +547,7 @@ h1 {
 
 @keyframes twinkle {
 
-    0%, 100% {
+    0%,100% {
         opacity: 0.15;
         transform: scale(0.7);
     }
@@ -471,39 +558,80 @@ h1 {
     }
 }
 
-@keyframes cloudMove {
+@keyframes moveCloud {
 
     from {
-        transform: translateX(0);
+        transform:
+            translateX(0);
     }
 
     to {
-        transform: translateX(calc(100vw + 500px));
+        transform:
+            translateX(calc(100vw + 500px));
     }
 }
 
-/* MOBILE */
+@keyframes messageAppear {
 
-@media (max-width: 600px) {
+    from {
+        opacity: 0;
+        transform:
+            translateY(30px)
+            scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+/* PHONE */
+
+@media(max-width:600px) {
 
     .moon {
-        width: 65px;
-        height: 65px;
+        width: 75px;
+        height: 75px;
+
         right: 8%;
         top: 8%;
     }
 
+    .house {
+        bottom: 17%;
+
+        width: 78vw;
+        height: 200px;
+    }
+
+    .roof {
+        border-left-width: 42vw;
+        border-right-width: 42vw;
+        border-bottom-width: 85px;
+        top: -78px;
+    }
+
     .window {
-        height: 48vh;
+        width: 52px;
+        height: 65px;
+
+        top: 35px;
     }
 
-    .bed {
-        width: 70%;
+    .window.left {
+        left: 25px;
     }
 
-    .lamp {
-        transform: scale(0.8);
-        transform-origin: bottom left;
+    .window.right {
+        right: 25px;
+    }
+
+    .door {
+        width: 62px;
+        height: 115px;
     }
 
 }
@@ -512,38 +640,33 @@ h1 {
 
 <body>
 
-<div class="night">
+<div class="sky">
 
     <div id="stars"></div>
 
-    <div class="moon"></div>
+    <div class="moon"
+         onclick="goodNight()">
+    </div>
 
-    <div class="cloud cloud-one"></div>
-    <div class="cloud cloud-two"></div>
+    <div class="cloud one"></div>
+    <div class="cloud two"></div>
 
-    <div class="window">
+    <div class="ground"></div>
 
-        <div class="room">
+    <div class="house">
 
-            <div class="lamp">
-                <div class="lamp-shade"></div>
-                <div class="lamp-pole"></div>
-                <div class="lamp-base"></div>
-            </div>
+        <div class="roof"></div>
 
-            <div class="bed">
+        <div class="window left"
+             onclick="lightWindow(this)">
+        </div>
 
-                <div class="pillow"></div>
+        <div class="window right"
+             onclick="lightWindow(this)">
+        </div>
 
-                <div class="mattress"></div>
-
-                <div class="blanket"></div>
-
-                <div class="leg left"></div>
-                <div class="leg right"></div>
-
-            </div>
-
+        <div class="door"
+             onclick="goodNight()">
         </div>
 
     </div>
@@ -551,28 +674,31 @@ h1 {
 </div>
 
 
-<!-- INTRO -->
+<!-- OPENING -->
 
 <div class="intro" id="intro">
 
     <div class="intro-content">
 
-        <div class="kicker">
-            BEFORE THE NIGHT ENDS
+        <div class="small">
+            BEFORE YOU SLEEP
         </div>
 
         <h1>
-            The Last<br>
-            Light
+            Good<br>
+            Night
         </h1>
 
-        <p class="intro-text">
-            A tiny place to leave the day behind
-            and let the night begin.
+        <p class="subtitle">
+            One little moment before the day disappears.
         </p>
 
-        <button class="start" onclick="startNight()">
-            ENTER THE NIGHT
+        <button
+            class="start"
+            onclick="start()">
+
+            🌙 TAP TO BEGIN
+
         </button>
 
     </div>
@@ -580,22 +706,28 @@ h1 {
 </div>
 
 
-<!-- GOOD NIGHT -->
+<!-- MESSAGE -->
 
-<div class="goodnight" id="goodnight">
+<div class="message" id="message">
 
-    <div class="goodnight-content">
+    <div class="message-content">
 
-        <h2>Good Night 🌙</h2>
+        <h2>
+            Good Night 🌙
+        </h2>
 
         <p>
-            Let the day become quiet.<br>
-            Let your thoughts become lighter.<br>
-            And let tomorrow wait until morning.
+            Leave the worries of today behind.<br>
+            Let the night be quiet and peaceful.<br>
+            Tomorrow can wait until morning.
         </p>
 
-        <button class="close-button" onclick="closeNight()">
-            CLOSE THE NIGHT
+        <button
+            class="close"
+            onclick="closeMessage()">
+
+            CLOSE YOUR EYES
+
         </button>
 
     </div>
@@ -605,13 +737,15 @@ h1 {
 
 <script>
 
-/* CREATE STARS */
+/* STARS */
 
-const stars = document.getElementById("stars");
+const stars =
+    document.getElementById("stars");
 
-for (let i = 0; i < 160; i++) {
+for(let i = 0; i < 180; i++){
 
-    const star = document.createElement("div");
+    const star =
+        document.createElement("div");
 
     star.className = "star";
 
@@ -642,22 +776,30 @@ for (let i = 0; i < 160; i++) {
 
 /* START */
 
-function startNight() {
+function start(){
 
-    const intro =
-        document.getElementById("intro");
-
-    intro.classList.add("hidden");
+    document
+        .getElementById("intro")
+        .classList.add("hide");
 
 }
 
 
-/* SHOW GOOD NIGHT */
+/* WINDOW */
 
-function showGoodNight() {
+function lightWindow(window){
+
+    window.classList.toggle("lit");
+
+}
+
+
+/* GOOD NIGHT */
+
+function goodNight(){
 
     document
-        .getElementById("goodnight")
+        .getElementById("message")
         .classList.add("show");
 
 }
@@ -665,23 +807,13 @@ function showGoodNight() {
 
 /* CLOSE */
 
-function closeNight() {
+function closeMessage(){
 
     document
-        .getElementById("goodnight")
+        .getElementById("message")
         .classList.remove("show");
 
 }
-
-
-/*
-    Click the moon
-    to reveal the final message.
-*/
-
-document
-    .querySelector(".moon")
-    .addEventListener("click", showGoodNight);
 
 </script>
 
